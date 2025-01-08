@@ -1,4 +1,3 @@
-
 # Packet Structure Documentation
 
 ## Packet Structure
@@ -94,6 +93,40 @@
       - Byte 2: Light/Switch 3 state
         - `0xFF`: On
         - `0x00`: Off
+    - **Fan:**
+      - Byte 0: Onoff (CO2, 0x01)
+        - `0x10`: On
+        - `0x00`: Off
+      - Byte 1: Fan mode
+        - `0x00`: None
+        - `0x01`: vent
+        - `0x02`: auto
+        - `0x03`: bypass
+        - `0x05`: night
+        - `0x08`: purifier
+      - Byte 2: Fan Speed
+        - `0x00`: Off
+        - `0x40`: Low
+        - `0x80`: Medium
+        - `0xC0`: High
+      - Byte 3, 4: Co2 value
+      - Byte 5: Error Code
+    - **Sensor:**
+      - Byte 0: PM10
+      - Byte 1: PM2.5
+      - Byte 2, 3: Co2
+      - Byte 4, 5: Voc
+      - Byte 5: Temperature
+      - Byte 6: Humidity
+    - **Gas:**
+      - None
+    - **Elevator:**
+      - Byte 0: Direction
+        - `0x00`: None
+        - `0x01`: Down
+        - `0x02`: Up
+        - `0x03`: Arrival
+      - Byte 1: floor
 
 - **Checksum**
   - Size: 1 byte
