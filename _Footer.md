@@ -1,6 +1,3 @@
-<footer style="background-color: #f8f9fa; padding: 10px; text-align: center;">
-    <div>
-        <a href="https://github.com/eigger/espcomponents/wiki" style="text-decoration: none; font-weight: bold;">Wiki 보기</a>
-        <br>
-    </div>
-</footer>
+<a href="#top" style="display: inline-block; margin-top: 20px; padding: 10px 15px; background-color: #007bff; color: white; text-decoration: none; border-radius: 5px;">
+    맨 위로
+</a>
