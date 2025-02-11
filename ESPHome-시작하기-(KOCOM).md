@@ -1,0 +1,55 @@
+> 초보자용 따라하기 단계로 ESPHome이 설치 되어 있고 HW 구성은 [Atom RS485](https://github.com/eigger/espcomponents/blob/master/packages/wallpad/README.md) 사용
+
+
+# 1. SECRETS 클릭
+자신에 맞게 설정
+```
+wifi_ssid: "wifi ssid"
+wifi_password: "wifi password"
+ota_password: "ota password"
+```
+# 2. NEW DEVICE 클릭
+  * :white_check_mark:CONTINUE 클릭
+  * 이름 추가 : esp-kocom
+  * :white_check_mark:NEXT 클릭
+  * :white_check_mark:ESP32 클릭
+  * :white_check_mark:SKIP 클릭
+
+# 3. yaml 수정 
+  * esp-kocom :white_check_mark:EDIT 클릭
+  * 내용 전부 삭제후 아래 항목 붙여넣기
+  ```
+  substitutions:
+    name: "esp-kocom"
+    friendly_name: "ESP Kocom"
+
+  esp32:
+    board: m5stack-atom
+    framework:
+      type: arduino
+
+  packages:
+    remote:
+      refresh: always
+      url: https://github.com/eigger/espcomponents/
+      files:
+        - packages/device_base.yaml
+        - packages/esp32.yaml
+        - packages/wallpad/kocom/kocom.yaml
+  ```
+
+# 4. Firmware 설치
+  * 처음 설치
+    * PC or 노트북에 USB로 Atom(ESP32) 연결
+    * Install - :white_check_mark:Plug into this computer 클릭
+  * Update
+    * Install - :white_check_mark:Wirelessly 클릭
+
+
+# 5. 월패드 결선
+  * RS485A(+) -> A
+  * RS485B(-) -> B
+  * 12V -> DC
+  * GND -> GND
+
+# 6. HomeAssistant에서 ESP Kocom 장치 추가
