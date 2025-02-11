@@ -1,4 +1,6 @@
-> 초보자용 따라하기 단계로 ESPHome이 설치 되어 있고 HW 구성은 [Atom RS485](https://github.com/eigger/espcomponents/blob/master/packages/wallpad/README.md) 사용
+> 초보자용 따라하기 단계로 ESPHome이 설치 되어 있다고 가정 <br>
+> HW 구성은 [Atom RS485](https://github.com/eigger/espcomponents/blob/master/packages/wallpad/README.md) 사용
+
 
 
 # 1. SECRETS 클릭
