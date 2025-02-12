@@ -44,6 +44,9 @@ ota_password: "ota password"
   * 처음 설치
     * PC or 노트북에 USB로 Atom(ESP32) 연결
     * Install - :white_check_mark:Plug into this computer 클릭
+      > Plug into this computer로 설치가 안될 경우 <br>
+      > Install - Manual Download - Factory format으로 *.bin 파일 다운로드 <br>
+      > https://web.esphome.io/ - Connenct - Install - 다운로드 한 bin 파일 선택 - Install <br>
   * Update
     * Install - :white_check_mark:Wirelessly 클릭
 
