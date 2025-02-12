@@ -41,7 +41,7 @@ ota_password: "ota password"
   ```
 
 # 4. Firmware 설치
-  * 처음 설치
+  * 처음 설치 (크롬 브라우저)
     * PC or 노트북에 USB로 Atom(ESP32) 연결
     * Install - :white_check_mark:Plug into this computer 클릭
       > Plug into this computer로 설치가 안될 경우 <br>
