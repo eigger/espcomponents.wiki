@@ -1,5 +1,5 @@
 > 초보자용 따라하기 단계로 ESPHome이 설치 되어 있다고 가정 <br>
-> HW 구성은 [Atom RS485](https://github.com/eigger/espcomponents/blob/master/packages/wallpad/README.md) 사용
+> HW 구성은 [Atom RS485](https://github.com/eigger/espcomponents/blob/master/packages/wallpad/README.md) 사용 <br>
 > 예제 Kocom(코콤)이나 원하는 월패드 구성으로 변경해서 사용
 
 
