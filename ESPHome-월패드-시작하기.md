@@ -21,7 +21,7 @@ ota_password: "ota password"
 # 3. yaml 수정 
   * esp-kocom :white_check_mark:EDIT 클릭
   * 내용 전부 삭제후 아래 항목 붙여넣기
-  * 위에서 이름을 변경했으면 동일하게 수정
+  * esp-kocom 이외에 이름을 변경했으면 동일하게 수정
   * packages/wallpad/kocom/kocom.yaml 을 월패드에 맞게 수정
   ```
   substitutions:
