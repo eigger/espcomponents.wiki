@@ -13,7 +13,7 @@ ota_password: "ota password"
 ```
 # 2. NEW DEVICE 클릭
   * :white_check_mark:CONTINUE 클릭
-  * 이름 추가 : esp-kocom
+  * 이름 추가 : esp-kocom (원하는 이름으로 변경 가능)
   * :white_check_mark:NEXT 클릭
   * :white_check_mark:ESP32 클릭
   * :white_check_mark:SKIP 클릭
@@ -21,6 +21,8 @@ ota_password: "ota password"
 # 3. yaml 수정 
   * esp-kocom :white_check_mark:EDIT 클릭
   * 내용 전부 삭제후 아래 항목 붙여넣기
+  * 위에서 이름을 변경했으면 동일하게 수정
+  * packages/wallpad/kocom/kocom.yaml 을 월패드에 맞게 수정
   ```
   substitutions:
     name: "esp-kocom"
