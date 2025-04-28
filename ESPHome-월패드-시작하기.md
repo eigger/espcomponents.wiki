@@ -42,6 +42,12 @@ ota_password: "ota password"
         - packages/esp32.yaml
         - packages/wallpad/kocom/kocom.yaml
   ```
+- 추가 설명
+    - 위의 yaml package는 github에 올려진 yaml을 그대로 ESPhome에 등록 하는 과정으로
+    - 필요에 따라 yaml 내용을 직접 수정 하려면 package로 yaml을 등록 하지 않고 github의 yaml 내용을 그대로 복사해서 ESPhome에 붙여 넣기 하여 사용 가능
+    - ex) kocom.yaml을 수정 하려면 - packages/wallpad/kocom/kocom.yaml을 지우고 [링크](https://github.com/eigger/espcomponents/blob/master/packages/wallpad/kocom/kocom.yaml) 내용을 그대로 ESPHome에 붙여 넣기 하여 사용
+
+
 
 # 4. Firmware 설치
   * 처음 설치 (크롬 브라우저)
