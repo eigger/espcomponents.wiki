@@ -73,3 +73,7 @@ actions:
 mode: parallel
 max: 10
 ```
+
+![image](https://github.com/user-attachments/assets/fbba1f5e-457b-495c-bcdc-613a4d8c5d3e)
+![image](https://github.com/user-attachments/assets/1f69aec5-e918-47a2-8f91-e4c7959f6168)
+
