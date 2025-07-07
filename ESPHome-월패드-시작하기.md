@@ -5,18 +5,26 @@
 
 
 # 1. SECRETS 클릭
+<img src="https://github.com/eigger/espcomponents/raw/master/documents/wallpad/1-1.png" width="50%">
+<img src="https://github.com/eigger/espcomponents/raw/master/documents/wallpad/1-2.png" width="50%">
+
 자신에 맞게 설정
 ```
 wifi_ssid: "wifi ssid"
 wifi_password: "wifi password"
 ota_password: "ota password"
 ```
+
 # 2. NEW DEVICE 클릭
   * :white_check_mark:CONTINUE 클릭
   * 이름 추가 : esp-kocom (원하는 이름으로 변경 가능)
   * :white_check_mark:NEXT 클릭
   * :white_check_mark:ESP32 클릭
   * :white_check_mark:SKIP 클릭
+<img src="https://github.com/eigger/espcomponents/raw/master/documents/wallpad/2-1.png" width="50%">
+<img src="https://github.com/eigger/espcomponents/raw/master/documents/wallpad/2-2.png" width="50%">
+<img src="https://github.com/eigger/espcomponents/raw/master/documents/wallpad/2-3.png" width="50%">
+
 
 # 3. yaml 수정 
   * esp-kocom :white_check_mark:EDIT 클릭
@@ -46,7 +54,8 @@ ota_password: "ota password"
     - 위의 yaml package는 github에 올려진 yaml을 그대로 ESPhome에 등록 하는 과정으로
     - 필요에 따라 yaml 내용을 직접 수정 하려면 package로 yaml을 등록 하지 않고 github의 yaml 내용을 그대로 복사해서 ESPhome에 붙여 넣기 하여 사용 가능
     - ex) kocom.yaml을 수정 하려면 - packages/wallpad/kocom/kocom.yaml을 지우고 [링크](https://github.com/eigger/espcomponents/blob/master/packages/wallpad/kocom/kocom.yaml) 내용을 그대로 ESPHome에 붙여 넣기 하여 사용
-
+<img src="https://github.com/eigger/espcomponents/raw/master/documents/wallpad/3-1.png" width="50%">
+<img src="https://github.com/eigger/espcomponents/raw/master/documents/wallpad/3-2.png" width="50%">
 
 
 # 4. Firmware 설치
@@ -58,7 +67,7 @@ ota_password: "ota password"
       > https://web.esphome.io/ - Connenct - Install - 다운로드 한 bin 파일 선택 - Install <br>
   * Update
     * Install - :white_check_mark:Wirelessly 클릭
-
+<img src="https://github.com/eigger/espcomponents/raw/master/documents/wallpad/4-1.png" width="50%">
 
 # 5. 월패드 결선
   * RS485A(+) -> A
