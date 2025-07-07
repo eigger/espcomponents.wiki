@@ -52,7 +52,7 @@ ota_password: "OTA 업데이트 비밀번호"
 |1. esp-kocom EDIT 클릭 |<img src="https://github.com/eigger/espcomponents/raw/master/documents/wallpad/3-1.png">|
 |2. 내용 전부 삭제후 아래 항목 붙여넣기 |<img src="https://github.com/eigger/espcomponents/raw/master/documents/wallpad/3-2.png">|
   
-```
+```yaml
 substitutions:
   name: "esp-kocom"
   friendly_name: "ESP Kocom"
@@ -75,6 +75,86 @@ packages:
     - 위의 yaml package는 github에 올려진 yaml을 그대로 ESPhome에 등록 하는 과정으로
     - 필요에 따라 yaml 내용을 직접 수정 하려면 package로 yaml을 등록 하지 않고 github의 yaml 내용을 그대로 복사해서 ESPhome에 붙여 넣기 하여 사용 가능
     - ex) kocom.yaml을 수정 하려면 - packages/wallpad/kocom/kocom.yaml을 지우고 [링크](https://github.com/eigger/espcomponents/blob/master/packages/wallpad/kocom/kocom.yaml) 내용을 그대로 ESPHome에 붙여 넣기 하여 사용
+
+>- 코드 수정시 ESPHome yaml에서 직접 추가 및 수정
+>```yaml
+>substitutions:
+>  name: "esp-kocom"
+>  friendly_name: "ESP Kocom"
+>
+>esp32:
+>  board: m5stack-atom
+>  framework:
+>    type: arduino
+>
+>packages:
+>  remote:
+>    refresh: always
+>    url: https://github.com/eigger/espcomponents/
+>    files:
+>      - packages/device_base.yaml
+>      - packages/esp32.yaml
+>      #- packages/wallpad/kocom/kocom.yaml
+>
+>uart:
+>  baud_rate: 9600
+>  data_bits: 8
+>  parity: NONE
+>  stop_bits: 1
+>  rx_pin: GPIO22
+>  tx_pin: GPIO19
+>
+>external_components:
+>  - source: github://eigger/espcomponents@latest
+>    components: [ uartex ]
+>    refresh: always  
+>
+>uartex:
+>  rx_timeout: 10ms
+>  tx_delay: 50ms
+>  tx_timeout: 500ms
+>  tx_retry_cnt: 3
+>
+>  rx_header: [0xAA, 0x55]
+>  rx_footer: [0x0D, 0x0D]
+>  tx_header: [0xAA, 0x55]
+>  tx_footer: [0x0D, 0x0D]
+>
+>  rx_checksum: add_no_header
+>  tx_checksum: add_no_header
+>
+>  version:
+>    disabled: False
+>  error:
+>    disabled: False
+>  log:
+>    disabled: False
+>
+>light:
+>  #Room0
+>  - platform: uartex
+>    name: "Room 0 Light 1"
+>    id: room_0_light_1
+>    state: 
+>      data: [0x30, 0xd0, 0x00, 0x0e, 0x00]
+>      mask: [0xff, 0xf0, 0xff, 0xff, 0xff]
+>    state_on:
+>      offset: 8
+>      data: [0xff]
+>    state_off:
+>      offset: 8
+>      data: [0x00]
+>    command_on: !lambda |-
+>      uint8_t light2 = id(room_0_light_2).current_values.is_on() ? 0xff : 0x00;
+>      return {{0x30, 0xbc, 0x00, 0x0e, 0x00, 0x01, 0x00, 0x00, 0xff, light2, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00}, {0x30, 0xdc}};
+>    command_off: !lambda |-
+>      uint8_t light2 = id(room_0_light_2).current_values.is_on() ? 0xff : 0x00;
+>      return {{0x30, 0xbc, 0x00, 0x0e, 0x00, 0x01, 0x00, 0x00, 0x00, light2, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00}, {0x30, 0xdc}};
+>    #command_state: [0x30, 0xbc, 0x00, 0x0e, 0x00, 0x01, 0x00, 0x3a, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00]
+>    #update_interval: 300s
+>.... 필요시 추가 및 삭제
+>```
+
 
 ## 4. 펌웨어 설치  
 <img src="https://github.com/eigger/espcomponents/raw/master/documents/wallpad/4-1.png" width="50%">
