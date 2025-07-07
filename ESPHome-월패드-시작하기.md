@@ -1,4 +1,4 @@
-# 🚀 ESPHome 기반 ESP Kocom 월패드 설치 및 Home Assistant 연동 튜토리얼
+# 🚀 ESPHome 기반 ESP 월패드 설치 및 Home Assistant 연동 튜토리얼
 
 ## 🔹 개요  
 Atom RS485 (ESP32 기반) 월패드를 ESPHome과 Home Assistant에 연동하는 초보자용 단계별 가이드입니다.
