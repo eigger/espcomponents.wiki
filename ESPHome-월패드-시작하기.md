@@ -44,6 +44,7 @@ ota_password: "OTA 업데이트 비밀번호"
 - 내용 전부 삭제후 아래 항목 붙여넣기
 - esp-kocom 이외에 이름을 변경했으면 동일하게 수정
 - packages/wallpad/kocom/kocom.yaml 을 월패드에 맞게 수정
+- 485Tail 혹은 AtomS3 사용시 추가로 uart pin 재정의 추가 [(참조)](https://github.com/eigger/espcomponents/blob/master/packages/wallpad/README.md)
 
 |순서|설명|
 |--|--|
@@ -74,13 +75,10 @@ packages:
     - 필요에 따라 yaml 내용을 직접 수정 하려면 package로 yaml을 등록 하지 않고 github의 yaml 내용을 그대로 복사해서 ESPhome에 붙여 넣기 하여 사용 가능
     - ex) kocom.yaml을 수정 하려면 - packages/wallpad/kocom/kocom.yaml을 지우고 [링크](https://github.com/eigger/espcomponents/blob/master/packages/wallpad/kocom/kocom.yaml) 내용을 그대로 ESPHome에 붙여 넣기 하여 사용
 
-
-
-
 ## 4. 펌웨어 설치  
 <img src="https://github.com/eigger/espcomponents/raw/master/documents/wallpad/4-1.png" width="50%">
 
-### 4.1 첫 설치 (USB 연결)  
+### 4.1 첫 설치 (USB 연결, 크롬 브라우저)  
 
 - Atom RS485(ESP32)를 PC/노트북 USB 포트에 연결  
 - ESPHome 대시보드 → **Install** → **Plug into this computer** 클릭  
