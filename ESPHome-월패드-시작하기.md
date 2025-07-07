@@ -44,6 +44,7 @@ ota_password: "OTA 업데이트 비밀번호"
 - 내용 전부 삭제후 아래 항목 붙여넣기
 - esp-kocom 이외에 이름을 변경했으면 동일하게 수정
 - packages/wallpad/kocom/kocom.yaml 을 월패드에 맞게 수정
+  - ex) packages/wallpad/commax/commax.yaml commax 추가시
 - 485Tail 혹은 AtomS3 사용시 추가로 uart pin 재정의 추가 [(참조)](https://github.com/eigger/espcomponents/blob/master/packages/wallpad/README.md)
 
 |순서|설명|
