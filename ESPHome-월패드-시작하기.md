@@ -125,5 +125,6 @@ packages:
 
 ESP Kocom 월패드를 ESPHome과 Home Assistant에 쉽게 연결해 스마트홈 통합 시작!  
 질문 언제든 환영합니다 😊  
+[질문하기 (New Discussion)](https://github.com/eigger/espcomponents/discussions/new)
 
 ---
