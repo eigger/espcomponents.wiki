@@ -11,47 +11,38 @@ Atom RS485 (ESP32 기반) 월패드를 ESPHome과 Home Assistant에 연동하는
 ## 1. SECRETS 설정  
 > ESPHome 환경변수를 저장하는 파일입니다.
 
-1. ESPHome 대시보드에서 **SECRETS** 클릭  
-2. 아래 예시처럼 본인 환경에 맞게 작성  
+|순서|설명|
+|--|--|
+|1. ESPHome 대시보드에서 **SECRETS** 클릭|<img src="https://github.com/eigger/espcomponents/raw/master/documents/wallpad/1-1.png">|
+|2. 아래 예시처럼 본인 환경에 맞게 작성|<img src="https://github.com/eigger/espcomponents/raw/master/documents/wallpad/1-2.png">|
 
 ```yaml
 wifi_ssid: "사용중인 와이파이 이름"
 wifi_password: "와이파이 비밀번호"
 ota_password: "OTA 업데이트 비밀번호"
 ```
-|순서|설명|
-|--|--|
-|1. ESPHome 대시보드에서 **SECRETS** 클릭|<img src="https://github.com/eigger/espcomponents/raw/master/documents/wallpad/1-1.png">|
-|2. 아래 예시처럼 본인 환경에 맞게 작성|<img src="https://github.com/eigger/espcomponents/raw/master/documents/wallpad/1-2.png">|
-
 ## 2. NEW DEVICE 생성  
-
-- **NEW DEVICE** → **CONTINUE** 클릭  
-- 장치 이름 입력 (예: `esp-kocom`)  
-- **NEXT** 클릭  
-- **ESP32** 보드 선택  
-- **SKIP** 클릭  
 
 |순서|설명|
 |--|--|
 |1. **NEW DEVICE** → **CONTINUE** 클릭 |<img src="https://github.com/eigger/espcomponents/raw/master/documents/wallpad/2-1.png">|
 |2. 장치 이름 입력 (예: `esp-kocom`) → **NEXT** 클릭 |<img src="https://github.com/eigger/espcomponents/raw/master/documents/wallpad/2-2.png">|
 |3. **ESP32** 보드 선택  |<img src="https://github.com/eigger/espcomponents/raw/master/documents/wallpad/2-3.png">|
+|4. **SKIP** 선택  |<img src="https://github.com/eigger/espcomponents/raw/master/documents/wallpad/2-4.png">|
 
 
 ## 3. yaml 수정 
-- esp-kocom EDIT 클릭
-- 내용 전부 삭제후 아래 항목 붙여넣기
-- esp-kocom 이외에 이름을 변경했으면 동일하게 수정
-- packages/wallpad/kocom/kocom.yaml 을 월패드에 맞게 수정
-  - ex) packages/wallpad/commax/commax.yaml commax 추가시
-- 485Tail 혹은 AtomS3 사용시 추가로 uart pin 재정의 추가 [(참조)](https://github.com/eigger/espcomponents/blob/master/packages/wallpad/README.md)
 
 |순서|설명|
 |--|--|
 |1. esp-kocom EDIT 클릭 |<img src="https://github.com/eigger/espcomponents/raw/master/documents/wallpad/3-1.png">|
 |2. 내용 전부 삭제후 아래 항목 붙여넣기 |<img src="https://github.com/eigger/espcomponents/raw/master/documents/wallpad/3-2.png">|
-  
+
+- esp-kocom 이외에 이름을 변경했으면 동일하게 수정
+- packages/wallpad/kocom/kocom.yaml 을 월패드에 맞게 수정
+  - ex) packages/wallpad/commax/commax.yaml commax 추가시
+- 485Tail 혹은 AtomS3 사용시 추가로 uart pin 재정의 추가 [(참조)](https://github.com/eigger/espcomponents/blob/master/packages/wallpad/README.md)
+
 ```yaml
 substitutions:
   name: "esp-kocom"
