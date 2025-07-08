@@ -1,4 +1,4 @@
-# 🚀 ESPHome 기반 ESP 월패드 설치 및 Home Assistant 연동 튜토리얼
+# 🚀 ESPHome 기반 월패드 설치 및 Home Assistant 연동 튜토리얼
 
 ## 🔹 개요  
 Atom RS485 (ESP32 기반) 월패드를 ESPHome과 Home Assistant에 연동하는 초보자용 단계별 가이드입니다.
@@ -189,14 +189,14 @@ packages:
 ## 부가 정보 및 팁  
 
 - **ESPHome 로그 확인**: ESPHome 대시보드 → `LOGS` 메뉴  
-- **YAML 수정 후 펌웨어 업데이트**: `SAVE` → `UPLOAD` → OTA 자동 업데이트  
+- **YAML 수정 후 펌웨어 업데이트**: `SAVE` → `INSTALL` → `Wirelessly` → OTA 자동 업데이트  
 - **다른 월패드 모델 적용 가능**: 예) `packages/wallpad/commax/commax.yaml`  
 
 ---
 
 ## 마무리  
 
-ESP Kocom 월패드를 ESPHome과 Home Assistant에 쉽게 연결해 스마트홈 통합 시작!  
+월패드를 ESPHome과 Home Assistant에 쉽게 연결해 스마트홈 통합 시작!  
 질문 언제든 환영합니다 😊  
 [질문하기 (New Discussion)](https://github.com/eigger/espcomponents/discussions/new?category=q-a)
 
