@@ -52,6 +52,7 @@ substitutions:
 
 esp32:
   board: m5stack-atom
+  #board: m5stack-atoms3 #s3 사용시
   framework:
     type: arduino
 
