@@ -2,13 +2,13 @@
 
 ## 🔹 개요  
 Atom RS485 (ESP32 기반) 월패드를 ESPHome과 Home Assistant에 연동하는 초보자용 단계별 가이드입니다.
-
+> [!NOTE]
 > HW 구성은 [Atom RS485](https://github.com/eigger/espcomponents/blob/master/packages/wallpad/README.md) 사용 <br>
 > 예제 Kocom(코콤)이나 원하는 월패드 [구성](https://github.com/eigger/espcomponents/wiki/ESPHome-%EC%9B%94%ED%8C%A8%EB%93%9C-%EA%B5%AC%EC%84%B1)으로 변경해서 사용
 
 
 
-## 1. SECRETS 설정  
+## 1. SECRETS 설정
 > ESPHome 환경변수를 저장하는 파일입니다.
 
 |순서|설명|
@@ -65,12 +65,12 @@ packages:
       - packages/esp32.yaml
       - packages/wallpad/kocom/kocom.yaml
 ```
-- 추가 설명
-    - 위의 yaml package는 github에 올려진 yaml을 그대로 ESPhome에 등록 하는 과정으로
-    - 필요에 따라 yaml 내용을 직접 수정 하려면 package로 yaml을 등록 하지 않고 github의 yaml 내용을 그대로 복사해서 ESPhome에 붙여 넣기 하여 사용 가능
-    - ex) kocom.yaml을 수정 하려면 - packages/wallpad/kocom/kocom.yaml을 지우고 [링크](https://github.com/eigger/espcomponents/blob/master/packages/wallpad/kocom/kocom.yaml) 내용을 그대로 ESPHome에 붙여 넣기 하여 사용
+> [!NOTE]
+> 위의 yaml package는 github에 올려진 yaml을 그대로 ESPhome에 등록 하는 과정으로 <br>
+> 필요에 따라 yaml 내용을 직접 수정 하려면 package로 yaml을 등록 하지 않고 github의 yaml 내용을 그대로 복사해서 ESPhome에 붙여 넣기 하여 사용 가능 <br>
+> ex) kocom.yaml을 수정 하려면 - packages/wallpad/kocom/kocom.yaml을 지우고 [링크](https://github.com/eigger/espcomponents/blob/master/packages/wallpad/kocom/kocom.yaml) 내용을 그대로 ESPHome에 붙여 넣기 하여 사용
 
->- 코드 수정시 ESPHome yaml에서 직접 추가 및 수정
+- 코드 수정시 ESPHome yaml에서 직접 추가 및 수정
 >```yaml
 >substitutions:
 >  name: "esp-kocom"
@@ -158,8 +158,9 @@ packages:
 - Atom RS485(ESP32)를 PC/노트북 USB 포트에 연결  
 - ESPHome 대시보드 → **Install** → **Plug into this computer** 클릭  
 
-> ⚠️ 설치 실패 시  
-> - **Install** → **Manual Download** → **Factory format** `.bin` 파일 다운로드  
+> [!TIP]
+> ⚠️ 설치 실패 시 <br>
+> - **Install** → **Manual Download** → **Factory format** `.bin` 파일 다운로드 <br>
 > - [ESPHome 웹](https://web.esphome.io/) 접속 → Connect → Install → `.bin` 파일 선택 후 설치  
 
 ### 4.2 OTA 업데이트 (무선)  
@@ -177,7 +178,8 @@ packages:
 | 12V        | DC 전원        | 12V 전원 입력  |
 | GND        | 접지           | 그라운드      |
 
-> ⚠️ 결선 시 신호선과 전원선 연결을 꼭 확인하세요. <br>
+> [!CAUTION]
+> 결선 시 신호선과 전원선 연결을 꼭 확인하세요. <br>
 > 전원선 GND <-> 12V 역결선 시 보드 손상 가능
 
 ## 6. Home Assistant 장치 추가  
@@ -190,10 +192,10 @@ packages:
 6. Lovelace 대시보드에 카드 추가해 상태 확인 및 제어 가능 
 
 ## 부가 정보 및 팁  
-
-- **ESPHome 로그 확인**: ESPHome 대시보드 → `LOGS` 메뉴  
-- **YAML 수정 후 펌웨어 업데이트**: `SAVE` → `INSTALL` → `Wirelessly` → OTA 자동 업데이트  
-- **다른 월패드 모델 적용 가능**: 예) `packages/wallpad/commax/commax.yaml`  
+> [!TIP]
+> **ESPHome 로그 확인**: ESPHome 대시보드 → `LOGS` 메뉴  <br>
+> **YAML 수정 후 펌웨어 업데이트**: `SAVE` → `INSTALL` → `Wirelessly` → OTA 자동 업데이트  <br>
+> **다른 월패드 모델 적용 가능**: 예) `packages/wallpad/commax/commax.yaml`  
 
 ---
 
