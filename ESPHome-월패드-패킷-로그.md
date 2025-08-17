@@ -77,3 +77,12 @@ max: 10
 ![image](https://github.com/user-attachments/assets/fbba1f5e-457b-495c-bcdc-613a4d8c5d3e)
 ![image](https://github.com/user-attachments/assets/1f69aec5-e918-47a2-8f91-e4c7959f6168)
 
+## 로그 누락 방지
+ESPHome 2025.06부터 과도한 이벤트 억제용 기본 스로틀/디바운싱 처리 때문에 100ms 이내 연속 상태 변화가 병합·무시되어, <br>
+그 결과 동일 간격(≤100ms) 변화가 Home Assistant 로그/히스토리에서 누락될 수 있다.
+따라서 연속 상태 변화를 즉시 업데이트 하도록 다음과 같이 구성 추가
+```yaml
+api:
+ batch_delay: 0ms
+```
+
