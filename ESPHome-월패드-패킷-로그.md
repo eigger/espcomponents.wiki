@@ -13,7 +13,7 @@ CSV의 `state` 열에서 `[R]`(수신)과 `[W]`(송신) 패킷을 확인할 수 
 
 ## 기록에 로그가 보이지 않을 때
 
-장치에 UARTEx 로그 센서가 활성화되어 있고 Home Assistant의 Recorder가 해당 센서를 기록하는지 확인합니다. Kocom 등 제공 패키지는 로그 센서를 이미 활성화합니다. 직접 작성한 YAML에서 센서를 켜려면 기존 `uartex:` 설정에 `log:`를 추가하고 `disabled: false`로 설정합니다. [UARTEx 진단 센서 설정](https://github.com/eigger/espcomponents/tree/master/components/uartex#diagnostic-sensors)
+장치에 UARTEx 로그 센서가 활성화되어 있고 Home Assistant의 Recorder가 해당 센서를 기록하는지 확인합니다. Kocom 등 제공 패키지는 로그 센서를 이미 활성화합니다. 직접 작성한 YAML에서 센서를 켜려면 기존 `uartex:` 설정에 `log:`를 추가하고 `disabled: false`로 설정합니다. [UARTEx 진단 센서 설정](https://github.com/eigger/espcomponents/tree/latest/components/uartex#diagnostic-sensors)
 
 연속 패킷이 빠지는 경우 ESPHome의 기존 `api:` 설정에 `batch_delay: 0ms`가 있는지 확인합니다. `packages/device_base.yaml`과 `packages/device_base_wired.yaml`에는 이 설정이 포함되어 있습니다. CSV에는 Home Assistant가 실제로 기록한 상태가 들어갑니다. [ESPHome Native API 설정](https://esphome.io/components/api/)
 

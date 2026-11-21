@@ -51,7 +51,8 @@
 | 코콤 Theart 단지 | `packages/wallpad/kocom/kocom_theart.yaml` |
 | 코콤 Thinks 단지 | `packages/wallpad/kocom/kocom_thinks.yaml` |
 | 현대 Imazu | `packages/wallpad/hyundai/hyundai_imazu.yaml` |
-| 삼성 SDS | `packages/wallpad/samsung/samsung_sds.yaml` |
+| 삼성 SDS 월패드 | `packages/wallpad/samsung/samsung_sds.yaml` |
+| 삼성 SDS 월패드 + 같은 회선의 가상 인터폰 | `packages/wallpad/samsung/samsung_sds_shared.yaml` |
 | 코맥스 | `packages/wallpad/commax/commax.yaml` |
 | CVnet | `packages/wallpad/cvnet/cvnet.yaml` |
 | 이지빌 | `packages/wallpad/ezville/ezville.yaml` |
@@ -59,7 +60,7 @@
 > [!IMPORTANT]
 > - 같은 제조사라도 **단지·모델마다 패킷과 방 주소가 다를 수 있습니다.** 설치 후 제어가 안 되면 [패킷 로그](https://github.com/eigger/espcomponents/wiki/ESPHome-%EC%9B%94%ED%8C%A8%EB%93%9C-%ED%8C%A8%ED%82%B7-%EB%A1%9C%EA%B7%B8)로 실제 패킷을 확인하세요.
 > - 장치 이름도 바꾸는 것이 좋습니다. 예) `name: "esp-samsung"`, `friendly_name: "ESP Samsung"`
-> - **현관문 패키지**(`kocom_door.yaml`, `hyundai_door.yaml`, `samsung_sds_door.yaml`)는 별도의 RS-485 라인을 쓰므로 월패드 파일과 한 장치에 함께 넣지 마세요. 현관문용 장치를 따로 하나 더 만드는 것이 가장 간단합니다.
+> - **현관문 패키지**(`kocom_door.yaml`, `hyundai_door.yaml`, `samsung_sds_door.yaml`)를 쓸 때는 별도 장치를 구성하세요. 삼성 SDS 월패드와 가상 인터폰이 같은 회선에 있으면 표의 `samsung_sds_shared.yaml` 한 파일을 선택하세요.
 > - 제조사별 자세한 설명은 [월패드 구성](https://github.com/eigger/espcomponents/wiki/ESPHome-%EC%9B%94%ED%8C%A8%EB%93%9C-%EA%B5%AC%EC%84%B1) 페이지를 참고하세요.
 
 > [!TIP]
@@ -78,7 +79,7 @@ GitHub에서 가져온 패키지 아래에 **내가 적은 내용이 우선**합
 | 설정 묶음 (목록이 아닌 것) | `uart:`, `logger:`, `esp32:` | 바꿀 값만 적으면 **합쳐짐** |
 | 엔티티 목록 (`- ` 로 시작) | `light:`, `climate:` | `id`를 지정해서 `!extend`(수정) / `!remove`(삭제) |
 
-엔티티의 `id`는 패키지 파일에서 확인합니다. 예) [kocom.yaml](https://github.com/eigger/espcomponents/blob/master/packages/wallpad/kocom/kocom.yaml)의 `id: room_0_light_1`
+엔티티의 `id`는 패키지 파일에서 확인합니다. 예) [kocom.yaml](https://github.com/eigger/espcomponents/blob/latest/packages/wallpad/kocom/kocom.yaml)의 `id: room_0_light_1`
 
 ### 3-1. 엔티티 이름 바꾸기 — `!extend`
 
@@ -109,8 +110,7 @@ climate:
   - id: !remove room_3_heater
 ```
 
-> [!WARNING]
-> 코콤 패키지의 같은 방 조명들은 서로를 참조합니다. `room_3_light_2`만 지우면 `room_3_light_1`에서 `Couldn't find ID` 오류가 나므로, **같은 방의 조명은 함께 지우세요.**
+> 코콤 최신 패키지에서는 조명을 하나씩 삭제할 수 있습니다. 남은 조명은 수신한 상태 패킷으로 다른 채널의 상태를 유지합니다. `command_update`가 있는 조명을 삭제하는 경우 상태 조회가 필요하면 같은 방의 남은 조명으로 조회 설정을 옮기세요.
 
 ### 3-3. 로그 자세히 보기
 
@@ -134,7 +134,7 @@ Device Builder 장치 카드의 **로그** 아이콘에서 확인합니다.
 packages:
   remote:
     url: https://github.com/eigger/espcomponents
-    ref: master
+    ref: latest
     files:
       - packages/device_base.yaml
       # - packages/wallpad/kocom/kocom.yaml   ← 지우거나 앞에 # 를 붙임
@@ -142,9 +142,11 @@ packages:
 
 **② 월패드 YAML 전체를 복사합니다**
 
-[kocom.yaml](https://github.com/eigger/espcomponents/blob/master/packages/wallpad/kocom/kocom.yaml)을 열고 오른쪽 위 **Copy raw file**(📋) 버튼을 누릅니다. 다른 월패드는 [2번 표](#2-다른-월패드-적용하기)의 파일을 엽니다.
+[kocom.yaml](https://github.com/eigger/espcomponents/blob/latest/packages/wallpad/kocom/kocom.yaml)을 열고 오른쪽 위 **Copy raw file**(📋) 버튼을 누릅니다. 다른 월패드는 [2번 표](#2-다른-월패드-적용하기)의 파일을 엽니다.
 
 **③ Device Builder 편집기 맨 아래에 붙여 넣고 Save**
+
+복사한 파일의 `substitutions:` 항목을 기존 `substitutions:`에 합치세요. `!include`로 다른 파일을 불러오는 Theart와 삼성 SDS 공용 회선 구성은 원격 패키지로 가져온 뒤 `!extend`로 수정하세요.
 
 > [!WARNING]
 > **Tail485나 AtomS3 Lite를 쓰는 경우(시작하기 조합 1·3·4)** 편집기 맨 아래에 이미 `uart:` 블록이 있습니다. 붙여 넣은 내용에도 `uart:`가 있어서 `Duplicate key "uart"` 오류가 나므로, **기존 맨 아래 `uart:` 블록을 지우고** 붙여 넣은 `uart:`의 `rx_pin`, `tx_pin`을 내 조합의 핀으로 고치세요.
@@ -155,6 +157,7 @@ packages:
 substitutions:
   name: "esp-kocom"
   friendly_name: "ESP Kocom"
+  kocom_uartex_ref: latest
 
 esp32:
   board: m5stack-atom
@@ -164,14 +167,19 @@ esp32:
 packages:
   remote:
     url: https://github.com/eigger/espcomponents
-    ref: master
+    ref: latest
     files:
       - packages/device_base.yaml
 
-# ↓ 여기부터 kocom.yaml 내용 (그대로 붙여 넣은 뒤 필요한 부분 수정)
+# ↓ 여기부터 kocom.yaml의 나머지 내용
 uart:
   baud_rate: 9600
   ...
+
+external_components:
+  - source: github://eigger/espcomponents@${kocom_uartex_ref}
+    components: [uartex]
+    refresh: always
 
 uartex:
   ...
@@ -187,20 +195,20 @@ light:
 | 예시 | 고칠 곳 |
 |--|--|
 | 엔티티 이름 | 각 항목의 `name:` |
-| 없는 방·조명 | 해당 `- platform: uartex` 블록 전체 삭제 (같은 방 조명은 함께) |
+| 없는 방·조명 | 해당 `- platform: uartex` 블록 전체 삭제 |
 | UART 핀 | 맨 위 `uart:`의 `rx_pin`, `tx_pin` |
-| 패킷 값 | `state:`, `command_on:` 등 — [uartex README](https://github.com/eigger/espcomponents/tree/master/components/uartex) 참고 |
+| 패킷 값 | `state:`, `command_on:` 등 — [uartex README](https://github.com/eigger/espcomponents/tree/latest/components/uartex) 참고 |
 
 > [!NOTE]
 > 이 방법을 쓰면 GitHub의 월패드 패키지가 업데이트돼도 **자동으로 반영되지 않습니다.** 이름 변경·방 삭제 정도라면 3-1, 3-2 방법이 더 간단합니다.
 
 ### 3-5. 패키지 없이 YAML 하나로 쓰기
 
-GitHub에 전혀 의존하지 않고 **모든 설정을 한 파일에** 두고 싶을 때 씁니다. 3-4에서 `device_base.yaml`까지 직접 붙여 넣는 방식입니다.
+패키지 설정을 **내 YAML 한 파일에서** 관리할 때 씁니다. 3-4에서 `device_base.yaml`까지 직접 붙여 넣는 방식입니다. 빌드할 때는 `external_components`에 지정한 UARTEx를 GitHub에서 가져옵니다.
 
 1. `packages:` 블록 **전체를 지웁니다.** (`substitutions:`, `esp32:`만 남김)
-2. [device_base.yaml](https://github.com/eigger/espcomponents/blob/master/packages/device_base.yaml)을 **Copy raw file**로 복사해 맨 아래에 붙여 넣습니다.
-3. 이어서 월패드 YAML(예: [kocom.yaml](https://github.com/eigger/espcomponents/blob/master/packages/wallpad/kocom/kocom.yaml))을 붙여 넣습니다.
+2. [device_base.yaml](https://github.com/eigger/espcomponents/blob/latest/packages/device_base.yaml)을 **Copy raw file**로 복사해 맨 아래에 붙여 넣습니다.
+3. 이어서 월패드 YAML(예: [kocom.yaml](https://github.com/eigger/espcomponents/blob/latest/packages/wallpad/kocom/kocom.yaml))을 붙여 넣습니다.
 4. **같은 이름의 항목이 두 번 나오면 하나로 합칩니다.** (코콤은 `sensor:`, `text_sensor:`)
 
 > [!WARNING]
@@ -236,13 +244,13 @@ text_sensor:
 
 ### 3-6. 최신 패키지 바로 받기
 
-GitHub의 패키지는 하루에 한 번 갱신됩니다. 수정 사항을 바로 받으려면 `refresh: always`를 추가하고 설치하세요.
+ESPHome은 기본적으로 원격 패키지의 변경 여부를 하루마다 확인합니다. 빌드할 때마다 새 릴리스를 확인하려면 `refresh: always`를 추가하세요.
 
 ```yaml
 packages:
   remote:
     url: https://github.com/eigger/espcomponents
-    ref: master
+    ref: latest
     refresh: always
     files:
       ...
