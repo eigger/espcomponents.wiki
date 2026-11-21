@@ -45,22 +45,25 @@
       - packages/wallpad/samsung/samsung_sds.yaml   # ← 우리 집 월패드 파일로 변경
 ```
 
-| 제조사 | `files:`에 넣을 경로 | 상태 |
+| 제조사 | `files:`에 넣을 경로 | 비고 |
 |--|--|--|
 | 코콤 (범용) | `packages/wallpad/kocom/kocom.yaml` | |
 | 코콤 Theart 단지 | `packages/wallpad/kocom/kocom_theart.yaml` | |
 | 코콤 Thinks 단지 | `packages/wallpad/kocom/kocom_thinks.yaml` | |
 | 현대 Imazu | `packages/wallpad/hyundai/hyundai_imazu.yaml` | |
 | 삼성 SDS | `packages/wallpad/samsung/samsung_sds.yaml` | |
-| 코맥스 | `packages/wallpad/commax/commax.yaml` | 실기기 검증 전 |
-| CVnet | `packages/wallpad/cvnet/cvnet.yaml` | 작성 중 / 실기기 검증 전 |
-| 이지빌 | `packages/wallpad/ezville/ezville.yaml` | 작성 중 / 실기기 검증 전 |
+| 코맥스 | `packages/wallpad/commax/commax.yaml` | |
+| CVnet | `packages/wallpad/cvnet/cvnet.yaml` | 작성 중 |
+| 이지빌 | `packages/wallpad/ezville/ezville.yaml` | 작성 중 |
 
 > [!IMPORTANT]
 > - 같은 제조사라도 **단지·모델마다 패킷과 방 주소가 다를 수 있습니다.** 설치 후 제어가 안 되면 [패킷 로그](https://github.com/eigger/espcomponents/wiki/ESPHome-%EC%9B%94%ED%8C%A8%EB%93%9C-%ED%8C%A8%ED%82%B7-%EB%A1%9C%EA%B7%B8)로 실제 패킷을 확인하세요.
 > - 장치 이름도 바꾸는 것이 좋습니다. 예) `name: "esp-samsung"`, `friendly_name: "ESP Samsung"`
 > - **현관문 패키지**(`kocom_door.yaml`, `hyundai_door.yaml`, `samsung_sds_door.yaml`)는 별도의 RS-485 라인을 쓰므로 월패드 파일과 한 장치에 함께 넣지 마세요. 현관문용 장치를 따로 하나 더 만드는 것이 가장 간단합니다.
 > - 제조사별 자세한 설명은 [월패드 구성](https://github.com/eigger/espcomponents/wiki/ESPHome-%EC%9B%94%ED%8C%A8%EB%93%9C-%EA%B5%AC%EC%84%B1) 페이지를 참고하세요.
+
+> [!TIP]
+> **제보해 주세요!** 구성이 잘 동작했거나, 새 단지·장치 구성을 추가했거나, 오류가 발생했다면 [이슈](https://github.com/eigger/espcomponents/issues/new) 또는 [토론](https://github.com/eigger/espcomponents/discussions/new?category=q-a)으로 알려 주세요. 제조사·단지(모델), 사용한 파일, 가능하면 수신 로그를 함께 적어 주시면 큰 도움이 됩니다.
 
 ---
 

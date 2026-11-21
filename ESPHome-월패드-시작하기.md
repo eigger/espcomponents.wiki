@@ -393,4 +393,4 @@ light:
 
 ---
 
-질문은 언제든 환영합니다 😊 [질문하기 (New Discussion)](https://github.com/eigger/espcomponents/discussions/new?category=q-a)
+설치에 성공했거나 오류가 발생했다면 [이슈](https://github.com/eigger/espcomponents/issues/new)로 제보해 주세요. 질문은 언제든 환영합니다 😊 [질문하기 (New Discussion)](https://github.com/eigger/espcomponents/discussions/new?category=q-a)
