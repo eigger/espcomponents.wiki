@@ -1,8 +1,13 @@
-> 월패드에서 송수신되는 패킷 데이터를 기록하여, 이후 분석에 활용하기 위함
+# 월패드 패킷 로그
 
+월패드에서 송수신되는 패킷을 Home Assistant에 날짜별 파일로 남겨 분석에 활용하는 방법입니다.
 
-# 1. logger.py 추가
-/config/python_scripts/logger.py
+> [!NOTE]
+> uartex의 `log` 텍스트 센서를 사용합니다. 제공 패키지(예: `kocom.yaml`)는 이미 `log: disabled: False`로 켜져 있습니다.
+> 직접 작성한 YAML이라면 `uartex:` 아래에 `log:` 항목을 추가하세요. ([uartex README](https://github.com/eigger/espcomponents/tree/master/components/uartex))
+
+## 1. logger.py 추가
+`/config/python_scripts/logger.py` 파일을 만듭니다.
 ```python
 import sys
 import os
@@ -45,17 +50,18 @@ if __name__ == "__main__":
         print("Usage: script.py <path> <message>")
 
 ```
-# 2. Shell command 추가
-configuration.yaml에 shell command 추가
+## 2. shell_command 추가
+`configuration.yaml`에 추가합니다.
 ```yaml
 shell_command:
   logger: python3 /config/python_scripts/logger.py "{{ path }}" "{{ message }}"
 ```
 
-# 3. HA 재부팅 
-# 4. 자동화 등록
-로그 상태를 해당 경로(config/logs/kocom)에 파일로 남기도록 설정
->필요에 따라 경로 및 각자의 entity_id 로 변경
+## 3. Home Assistant 재시작
+
+## 4. 자동화 등록
+log 센서 값이 바뀔 때마다 `/config/logs/kocom`에 기록합니다.
+> 엔티티 ID는 장치 이름에 따라 달라집니다. 예) 장치 이름 `esp-kocom` → `sensor.esp_kocom_log`
 ```yaml
 alias: Kocom RS485 Log
 description: ""
@@ -78,9 +84,8 @@ max: 10
 ![image](https://github.com/user-attachments/assets/1f69aec5-e918-47a2-8f91-e4c7959f6168)
 
 ## 로그 누락 방지
-ESPHome 2025.06부터 과도한 이벤트 억제용 기본 스로틀/디바운싱 처리 때문에 100ms 이내 연속 상태 변화가 병합·무시되어, <br>
-그 결과 동일 간격(≤100ms) 변화가 Home Assistant 로그/히스토리에서 누락될 수 있다. <br>
-따라서 연속 상태 변화를 즉시 업데이트 하도록 ESPHome 구성에 다음과 같이 항목 추가
+ESPHome 2025.6부터 API가 상태 변경을 묶어서(batch) 보내기 때문에, 100ms 이내의 연속 변화가 Home Assistant 기록에서 누락될 수 있습니다.
+아래처럼 `batch_delay`를 0으로 두면 즉시 전송됩니다. `packages/device_base.yaml`을 사용한다면 이미 포함되어 있습니다.
 ```yaml
 api:
  batch_delay: 0ms
