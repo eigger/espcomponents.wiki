@@ -5,8 +5,7 @@
 
 | 하고 싶은 것 | 바로가기 |
 |--|--|
-| Atom Lite 대신 **AtomS3 Lite** 사용 | [1. 보드와 RS-485 모듈 바꾸기](#1-보드와-rs-485-모듈-바꾸기) |
-| Atomic RS485 Base 대신 **Tail485** 사용 | [1. 보드와 RS-485 모듈 바꾸기](#1-보드와-rs-485-모듈-바꾸기) |
+| 설치한 장치의 **보드·RS-485 모듈 교체** | [1. 보드와 RS-485 모듈 바꾸기](#1-보드와-rs-485-모듈-바꾸기) |
 | 코콤이 아닌 **다른 월패드** | [2. 다른 월패드 적용하기](#2-다른-월패드-적용하기) |
 | 엔티티 이름 변경, 안 쓰는 방 삭제 | [3. YAML로 수정하기](#3-yaml로-수정하기) |
 | 패킷·조명 구성을 직접 고치기 | [3-4. 월패드 YAML 전체를 가져와서 고치기](#3-4-월패드-yaml-전체를-가져와서-고치기) |
@@ -20,58 +19,19 @@
 
 ## 1. 보드와 RS-485 모듈 바꾸기
 
-시작하기의 YAML에서 **`board:` 한 줄**을 바꾸고, 필요하면 맨 아래에 **`uart:` 핀**을 추가합니다.
+보드·모듈 조합별 YAML은 [시작하기 4단계](https://github.com/eigger/espcomponents/wiki/ESPHome-%EC%9B%94%ED%8C%A8%EB%93%9C-%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0#4-설정yaml-붙여넣기)에 **조합 1~4**로 정리되어 있습니다. 이미 설치한 장치를 다른 조합으로 바꿀 때는 다음 순서로 진행합니다.
 
-| 보드 | RS-485 모듈 | `board:` | `uart:` 추가 |
-|--|--|--|--|
-| Atom Lite | Atomic RS485 Base | `m5stack-atom` | 필요 없음 (기본값) |
-| Atom Lite | Tail485 | `m5stack-atom` | RX `GPIO32` / TX `GPIO26` |
-| AtomS3 Lite | Atomic RS485 Base | `m5stack-atoms3` | RX `GPIO5` / TX `GPIO6` |
-| AtomS3 Lite | Tail485 | `m5stack-atoms3` | RX `GPIO1` / TX `GPIO2` |
+1. Device Builder 장치 카드의 **Edit**
+2. 시작하기 4단계에서 **새 조합의 YAML**을 복사해 기존 내용을 모두 바꾸고 **Save** (보드 선택 창이 나오면 새 보드 선택)
+3. **Install**
 
-### 예시 — AtomS3 Lite + Atomic RS485 Base
-
-```yaml
-substitutions:
-  name: "esp-kocom"
-  friendly_name: "ESP Kocom"
-
-esp32:
-  board: m5stack-atoms3        # ← 바뀐 부분
-  framework:
-    type: esp-idf
-
-packages:
-  remote:
-    url: https://github.com/eigger/espcomponents
-    ref: master
-    files:
-      - packages/device_base.yaml
-      - packages/wallpad/kocom/kocom.yaml
-
-uart:                          # ← 추가한 부분
-  rx_pin: GPIO5
-  tx_pin: GPIO6
-```
-
-### 예시 — Atom Lite + Tail485
-
-```yaml
-# (substitutions, packages는 시작하기와 동일)
-esp32:
-  board: m5stack-atom
-  framework:
-    type: esp-idf
-
-uart:
-  rx_pin: GPIO32
-  tx_pin: GPIO26
-```
+| 바꾸는 것 | 설치 방법 |
+|--|--|
+| RS-485 모듈만 (Tail485 ↔ Atomic RS485 Base) | **On the network**(무선)로 설치한 뒤 모듈 교체 |
+| 보드 (Atom Lite ↔ AtomS3 Lite) | 새 보드는 처음이므로 **Plug into this computer**(USB)로 설치 |
 
 > [!NOTE]
-> - `uart:`에는 **핀만** 적으면 됩니다. 통신 속도·패리티는 월패드 패키지에 이미 들어 있고, 내가 적은 핀과 자동으로 합쳐집니다.
-> - 보드를 바꾸고 Save하면 **Select matching board** 창이 나옵니다. 사용하는 보드(예: AtomS3 Lite)를 고르세요.
-> - 보드와 모듈 사진·핀맵은 [월패드 패키지 README](https://github.com/eigger/espcomponents/blob/master/packages/wallpad/README.md#하드웨어와-uart-핀)에 있습니다.
+> 이미 이름 변경·방 삭제 등을 추가했다면, 2번에서 전체를 바꾸지 말고 `board:` 한 줄과 맨 아래 `uart:` 부분만 새 조합에 맞게 고치세요.
 
 ---
 
@@ -182,6 +142,9 @@ packages:
 [kocom.yaml](https://github.com/eigger/espcomponents/blob/master/packages/wallpad/kocom/kocom.yaml)을 열고 오른쪽 위 **Copy raw file**(📋) 버튼을 누릅니다. 다른 월패드는 [2번 표](#2-다른-월패드-적용하기)의 파일을 엽니다.
 
 **③ Device Builder 편집기 맨 아래에 붙여 넣고 Save**
+
+> [!WARNING]
+> **Tail485나 AtomS3 Lite를 쓰는 경우(시작하기 조합 1·3·4)** 편집기 맨 아래에 이미 `uart:` 블록이 있습니다. 붙여 넣은 내용에도 `uart:`가 있어서 `Duplicate key "uart"` 오류가 나므로, **기존 맨 아래 `uart:` 블록을 지우고** 붙여 넣은 `uart:`의 `rx_pin`, `tx_pin`을 내 조합의 핀으로 고치세요.
 
 완성된 모습은 아래와 같습니다.
 
