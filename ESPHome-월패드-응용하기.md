@@ -45,16 +45,16 @@
       - packages/wallpad/samsung/samsung_sds.yaml   # ← 우리 집 월패드 파일로 변경
 ```
 
-| 제조사 | `files:`에 넣을 경로 | 비고 |
-|--|--|--|
-| 코콤 (범용) | `packages/wallpad/kocom/kocom.yaml` | |
-| 코콤 Theart 단지 | `packages/wallpad/kocom/kocom_theart.yaml` | |
-| 코콤 Thinks 단지 | `packages/wallpad/kocom/kocom_thinks.yaml` | |
-| 현대 Imazu | `packages/wallpad/hyundai/hyundai_imazu.yaml` | |
-| 삼성 SDS | `packages/wallpad/samsung/samsung_sds.yaml` | |
-| 코맥스 | `packages/wallpad/commax/commax.yaml` | |
-| CVnet | `packages/wallpad/cvnet/cvnet.yaml` | 작성 중 |
-| 이지빌 | `packages/wallpad/ezville/ezville.yaml` | 작성 중 |
+| 제조사 | `files:`에 넣을 경로 |
+|--|--|
+| 코콤 (범용) | `packages/wallpad/kocom/kocom.yaml` |
+| 코콤 Theart 단지 | `packages/wallpad/kocom/kocom_theart.yaml` |
+| 코콤 Thinks 단지 | `packages/wallpad/kocom/kocom_thinks.yaml` |
+| 현대 Imazu | `packages/wallpad/hyundai/hyundai_imazu.yaml` |
+| 삼성 SDS | `packages/wallpad/samsung/samsung_sds.yaml` |
+| 코맥스 | `packages/wallpad/commax/commax.yaml` |
+| CVnet | `packages/wallpad/cvnet/cvnet.yaml` |
+| 이지빌 | `packages/wallpad/ezville/ezville.yaml` |
 
 > [!IMPORTANT]
 > - 같은 제조사라도 **단지·모델마다 패킷과 방 주소가 다를 수 있습니다.** 설치 후 제어가 안 되면 [패킷 로그](https://github.com/eigger/espcomponents/wiki/ESPHome-%EC%9B%94%ED%8C%A8%EB%93%9C-%ED%8C%A8%ED%82%B7-%EB%A1%9C%EA%B7%B8)로 실제 패킷을 확인하세요.
