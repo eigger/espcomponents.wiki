@@ -1,93 +1,26 @@
 # 월패드 패킷 로그
 
-월패드에서 송수신되는 패킷을 Home Assistant에 날짜별 파일로 남겨 분석에 활용하는 방법입니다.
+Home Assistant의 기록에서 UARTEx 송수신 로그를 CSV로 내려받을 수 있습니다.
 
-> [!NOTE]
-> uartex의 `log` 텍스트 센서를 사용합니다. 제공 패키지(예: `kocom.yaml`)는 이미 `log: disabled: False`로 켜져 있습니다.
-> 직접 작성한 YAML이라면 `uartex:` 아래에 `log:` 항목을 추가하세요. ([uartex README](https://github.com/eigger/espcomponents/tree/master/components/uartex))
+## 패킷 로그 내려받기
 
-## 1. logger.py 추가
-`/config/python_scripts/logger.py` 파일을 만듭니다.
-```python
-import sys
-import os
-from datetime import datetime
+1. 로그를 남길 시간대를 확인하고 월패드에서 분석할 기능을 조작합니다. 예를 들어 조명 하나를 켰다 끕니다.
+2. Home Assistant 사이드바에서 **기록(History)**을 엽니다.
+3. UARTEx 로그 센서(예: `sensor.esp_kocom_log`)와 조작한 시간대를 선택합니다.
+4. 우측 상단 **⋮ → 데이터 다운로드**를 눌러 `history.csv`를 저장합니다.
 
-def manage_log_files(base_path, max_files=30):
-    """로그 파일의 최대 개수를 유지하며, 필요시 가장 오래된 파일을 삭제합니다."""
-    files = [os.path.join(base_path, f) for f in os.listdir(base_path) if os.path.isfile(os.path.join(base_path, f))]
-    files.sort(key=os.path.getmtime)
+CSV의 `state` 열에서 `[R]`(수신)과 `[W]`(송신) 패킷을 확인할 수 있습니다. `last_changed`는 Home Assistant가 기록한 상태 변경 시각입니다. [Home Assistant 기록 내보내기](https://www.home-assistant.io/integrations/history/#exporting-data-from-the-history-panel)
 
-    while len(files) > max_files:
-        oldest_file = files.pop(0)
-        os.remove(oldest_file)
-        print(f"Deleted old log file: {oldest_file}")
+## 기록에 로그가 보이지 않을 때
 
-def log_message(base_path, message):
-    """날짜별 로그 파일에 메시지를 기록하고, 로그 파일 개수를 관리합니다."""
-    if not os.path.isdir(base_path):
-        os.makedirs(base_path, exist_ok=True)
+장치에 UARTEx 로그 센서가 활성화되어 있고 Home Assistant의 Recorder가 해당 센서를 기록하는지 확인합니다. Kocom 등 제공 패키지는 로그 센서를 이미 활성화합니다. 직접 작성한 YAML에서 센서를 켜려면 기존 `uartex:` 설정에 `log:`를 추가하고 `disabled: false`로 설정합니다. [UARTEx 진단 센서 설정](https://github.com/eigger/espcomponents/tree/master/components/uartex#diagnostic-sensors)
 
-    now = datetime.now()
-    date_string = now.strftime("%Y-%m-%d")
-    time_string = now.strftime("%H:%M:%S.%f")[:-3]
-    log_filename = os.path.join(base_path, f"{date_string}.txt")
+연속 패킷이 빠지는 경우 ESPHome의 기존 `api:` 설정에 `batch_delay: 0ms`가 있는지 확인합니다. `packages/device_base.yaml`과 `packages/device_base_wired.yaml`에는 이 설정이 포함되어 있습니다. CSV에는 Home Assistant가 실제로 기록한 상태가 들어갑니다. [ESPHome Native API 설정](https://esphome.io/components/api/)
 
-    full_message = f"{time_string} {message}\n"
+## 지금부터 로그를 파일로 남기기
 
-    with open(log_filename, "a") as log_file:
-        log_file.write(full_message)
-    print(f"Logged message to {log_filename}")
+ESPHome CLI를 사용하는 경우 장치 YAML과 IP를 지정해 실시간 로그를 저장할 수 있습니다. 월패드를 조작한 뒤 `Ctrl+C`로 캡처를 종료합니다. 저장한 파일에서 UARTEx 로그 센서의 `[R]`·`[W]` 상태를 찾습니다. [ESPHome CLI 로그](https://esphome.io/guides/cli/#logs-command)
 
-    manage_log_files(base_path)
-
-if __name__ == "__main__":
-    if len(sys.argv) >= 3:
-        base_path = sys.argv[1]
-        message = sys.argv[2]
-        log_message(base_path, message)
-    else:
-        print("Usage: script.py <path> <message>")
-
+```sh
+esphome logs kocom.yaml --device 192.168.1.100 --states | tee wallpad.log
 ```
-## 2. shell_command 추가
-`configuration.yaml`에 추가합니다.
-```yaml
-shell_command:
-  logger: python3 /config/python_scripts/logger.py "{{ path }}" "{{ message }}"
-```
-
-## 3. Home Assistant 재시작
-
-## 4. 자동화 등록
-log 센서 값이 바뀔 때마다 `/config/logs/kocom`에 기록합니다.
-> 엔티티 ID는 장치 이름에 따라 달라집니다. 예) 장치 이름 `esp-kocom` → `sensor.esp_kocom_log`
-```yaml
-alias: Kocom RS485 Log
-description: ""
-triggers:
-  - entity_id:
-      - sensor.esp_kocom_log
-    trigger: state
-conditions: []
-actions:
-  - metadata: {}
-    data:
-      path: /config/logs/kocom
-      message: "{{ trigger.to_state.state }}"
-    action: shell_command.logger
-mode: parallel
-max: 10
-```
-
-![image](https://github.com/user-attachments/assets/fbba1f5e-457b-495c-bcdc-613a4d8c5d3e)
-![image](https://github.com/user-attachments/assets/1f69aec5-e918-47a2-8f91-e4c7959f6168)
-
-## 로그 누락 방지
-ESPHome 2025.6부터 API가 상태 변경을 묶어서(batch) 보내기 때문에, 100ms 이내의 연속 변화가 Home Assistant 기록에서 누락될 수 있습니다.
-아래처럼 `batch_delay`를 0으로 두면 즉시 전송됩니다. `packages/device_base.yaml`을 사용한다면 이미 포함되어 있습니다.
-```yaml
-api:
- batch_delay: 0ms
-```
-
